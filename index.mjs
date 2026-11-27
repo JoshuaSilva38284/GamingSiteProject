@@ -35,7 +35,7 @@ app.use(session({
 }));
 
 //routes
-app.get('/', isUserAuthenticated, (req, res) => {
+app.get('/', /*isUserAuthenticated,*/ (req, res) => {
   res.render('home.ejs');
 });
 
@@ -66,9 +66,9 @@ app.post('/login', async (req, res) => {
       req.session.userName = userName;
 
 
-     res.render('home.ejs');
+      res.render('home.ejs');
   } else {
-    res.render('login.ejs', {error: 'No account found!'});
+      res.render('login.ejs', {error: 'No account found!'});
   }
 });
 
