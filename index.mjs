@@ -1,0 +1,140 @@
+import express from 'express';
+import mysql from 'mysql2/promise';
+import bcrypt from 'bcrypt';
+import session from 'express-session';
+
+//npm install express ejs mysql2 bcrypt  used to start this.
+
+
+const app = express();
+
+app.set('view engine', 'ejs');
+app.use(express.static('public'));
+
+//for Express to get values using the POST method
+app.use(express.urlencoded({extended:true}));
+
+//setting up database connection pool, replace values in red
+const pool = mysql.createPool({
+    host: "hcm4e9frmbwfez47.cbetxkdyhwsb.us-east-1.rds.amazonaws.com",
+    user: "bblti4p3hvc8sa7m",
+    password: "avjakhhsad7ph5ey",
+    database: "fyq4jvb1qag8jv8y",
+    connectionLimit: 10,
+    waitForConnections: true
+});
+
+
+app.set('trust proxy', 1) //trust first proxy
+
+app.use(session({
+    secret: 'fellow-gamer',
+    resave: false,
+    saveUninitialized: true,
+
+}));
+
+//routes
+app.get('/', isUserAuthenticated, (req, res) => {
+  res.render('home.ejs');
+});
+
+app.get('/login', (req, res) => {
+  res.render('login.ejs', {error: ''});
+});
+
+app.post('/login', async (req, res) => {
+  //if they have the right username and password. Ill let them see the page to the not list.
+
+  //getting entered/guesses
+  //username and password
+  let userName = req.body.username;
+  let passWord = req.body.password;
+
+  //select user that matchs username
+  let checkUserQuery = `SELECT * FROM tableOfUsers WHERE username = ?`;
+
+  let params = [userName];
+
+  let [ rows ] = await pool.query(checkUserQuery, params);
+
+  //If no user is found we know they typed in wrong username
+  if(rows.length > 0 && await bcrypt.compare(passWord, rows[0].password)){ //IMPORTANT await!!!
+
+      req.session.authenticated = true;
+      req.session.role = 'tableOfUsers';
+      req.session.userName = userName;
+
+
+     res.render('home.ejs');
+  } else {
+    res.render('login.ejs', {error: 'No account found!'});
+  }
+});
+
+app.get('/newUser', (req, res) => {
+    res.render('newUser.ejs');
+});
+
+app.post('/createUser', async (req, res) => {
+    let username = req.body.username;
+    let password = req.body.password;
+
+    let createUserSql = `INSERT INTO tableOfUsers (username, password) 
+               VALUES (?, ?)`;
+
+    let hashedPassword = await bcrypt.hash(password, 10);
+
+    let params = [username, hashedPassword];
+
+    const [rows] = await pool.query(createUserSql, params);
+
+      res.render('login.ejs', {success: 'Now Sign in!'});
+});
+
+app.get('/quotesList', isUserAuthenticated, async (req, res) => {
+
+ /*if(req.session.authenticated){ */
+
+    let query = 'SELECT * FROM quotes';
+    const [rows] = await pool.query(query);
+    console.log(rows);
+    
+    res.render('quotes.ejs', {quotes: rows});
+ /*} else {
+    res.redirect('/login');
+ } */
+});
+
+app.get('/logout', isUserAuthenticated, async (req, res) => {
+    //Destory lock box of user.
+    req.session.destroy(callback => {
+        //redirect back to login.
+        res.redirect('/');
+    })
+
+});
+
+app.get("/dbTest", async(req, res) => {
+  try {
+        const [rows] = await pool.query("SELECT CURDATE()");
+        res.send(rows);
+    } catch (err) {
+        console.error("Database error:", err);
+        res.status(500).send("Database error!");
+    }
+});//dbTest
+
+app.listen(3000, ()=>{
+    console.log("Express server running")
+});
+
+//middleware Function
+
+function isUserAuthenticated(req, res, next){
+      if(req.session.authenticated){
+        next();
+      } else {
+        res.redirect('/login');
+      }
+}

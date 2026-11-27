@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include("partials/head.ejs") %>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <header id="headerForGameSite">
+       <h1>Log in to your account</h1>
+       <img id="headerImage" src="images\ByGamersForGamers.png" alt="Gaming site. For gamers. By gamers">
+       <p id="miniTextForLogIn">GAMING YEAH I LOVE GAMING!</p>
+    </header>
+    <nav>
+        <p>Home</p>
+    </nav>
+    
+    <div id="signUpBox">
+        <h2>Log into your account</h2>
+        <form action="/login" method="post">
+            <div>
+                <label for="username-input">Username</label>
+                <input id="username-input" name="username">
+            </div>
+            <div>
+                <label for="password-input">Password</label>
+                <input id="password-input" name="password">
+            </div>
+            <button>Login</button>
+        </form>
+    </div>
+
+    <p><%= error %></p>
+
+    <div id="otherOption">
+        <p>Or make a new account:</p>
+        <a href="/newUser"><button>New account</button></a>
+    </div>
+
+    <footer id="footer">
+     <div class="credits">
+        <h3>Site made by: </h3>
+        <p class="credits">Joshua Silva</p>
+        <p class="credits">Felipe</p>
+     </div>
+     
+     <div id="SchoolImage">
+       <img src="images\shoeLogo.png" alt="Image of CSUMB LOGO" width="300">
+     </div>
+    </footer>
+</body>
+</html>
