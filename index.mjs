@@ -106,6 +106,7 @@ app.get('/quotesList', isUserAuthenticated, async (req, res) => {
  } */
 });
 
+
 app.get('/listingForGame', (req, res) => {
     res.render('listingForGame.ejs');
 });
