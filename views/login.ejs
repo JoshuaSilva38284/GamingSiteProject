@@ -19,6 +19,8 @@
     
     <div id="signUpBox">
         <h2>Log into your account</h2>
+        <% if (typeof error !== 'undefined' && error) { %><p style="color:darkred;font-weight:bold"><%= error %></p><% } %>
+        <% if (typeof success !== 'undefined' && success) { %><p style="color:darkgreen;font-weight:bold"><%= success %></p><% } %>
         <form action="/login" method="post">
             <div>
                 <label for="username-input">Username</label>
@@ -26,7 +28,7 @@
             </div>
             <div>
                 <label for="password-input">Password</label>
-                <input id="password-input" name="password">
+                <input id="password-input" name="password" type="password">
             </div>
             <button>Login</button>
         </form>

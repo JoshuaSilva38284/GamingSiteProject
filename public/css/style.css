@@ -22,12 +22,6 @@
     border: 2px solid rgb(25, 88, 136);
     border-radius: 999px;
     text-decoration: none;
-    transition: background-color 0.15s, color 0.15s;
-}
-
-#logoutBtn:hover, #logoutBtn:focus-visible{
-    background-color: white;
-    color: rgb(25, 88, 136);
 }
 
 #headerImage{
