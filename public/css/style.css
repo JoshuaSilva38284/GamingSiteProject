@@ -5,7 +5,29 @@
     font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
     font-weight: bold;
     background-color: rgb(11, 158, 158);
+    position: relative;
 
+}
+
+/* logout button (top-right of header) */
+#logoutBtn{
+    position: absolute;
+    top: 10px;
+    right: 14px;
+    padding: 5px 14px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    color: white;
+    background-color: rgb(25, 88, 136);
+    border: 2px solid rgb(25, 88, 136);
+    border-radius: 999px;
+    text-decoration: none;
+    transition: background-color 0.15s, color 0.15s;
+}
+
+#logoutBtn:hover, #logoutBtn:focus-visible{
+    background-color: white;
+    color: rgb(25, 88, 136);
 }
 
 #headerImage{
