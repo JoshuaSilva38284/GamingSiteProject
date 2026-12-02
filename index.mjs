@@ -66,9 +66,9 @@ app.post('/login', async (req, res) => {
       req.session.userName = userName;
 
 
-      res.render('home.ejs');
-  } else {
       res.render('login.ejs', {error: 'No account found!'});
+  } else {
+      res.render('home.ejs');
   }
 });
 
