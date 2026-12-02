@@ -4,3 +4,13 @@
     background-color: rgb(12, 58, 96);
     height: 100px;
 }
+
+
+/*For each listing */
+#GameListings{
+    height: 200px;
+    width: 300px;
+    display: flex;
+
+    background-color: rgb(47, 83, 84);
+}

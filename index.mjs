@@ -106,6 +106,10 @@ app.get('/quotesList', isUserAuthenticated, async (req, res) => {
  } */
 });
 
+app.get('/listingForGame', (req, res) => {
+    res.render('listingForGame.ejs');
+});
+
 app.get('/logout', isUserAuthenticated, async (req, res) => {
     //Destory lock box of user.
     req.session.destroy(callback => {
