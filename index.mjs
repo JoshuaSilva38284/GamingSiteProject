@@ -36,7 +36,10 @@ app.use(session({
 
 //routes
 app.get('/', /*isUserAuthenticated,*/ (req, res) => {
-  res.render('home.ejs');
+     for(let i = 0; i <){
+
+     }
+     res.render('home.ejs');
 });
 
 app.get('/login', (req, res) => {
