@@ -31,11 +31,12 @@ app.use(session({
     secret: 'fellow-gamer',
     resave: false,
     saveUninitialized: true,
-
 }));
 
 //routes
 app.get('/', /*isUserAuthenticated,*/ (req, res) => {
+  
+
   res.render('home.ejs');
 });
 
@@ -64,7 +65,14 @@ app.post('/login', async (req, res) => {
       req.session.authenticated = true;
       req.session.role = 'tableOfUsers';
       req.session.userName = userName;
+      //fetch from POST: https://id.twitch.tv/oauth2/token?client_id=abcdefg12345&client_secret=hijklmn67890&grant_type=client_credentials
+      
+      /*const response = await fetch("https://example.org/post", {
+        method: "POST",
+        // Automatically converted to "username=example&password=password"
+        }); */
 
+      //req.session.apiKey = (Somes from top link response.)
 
       res.render('login.ejs', {error: 'No account found!'});
   } else {
@@ -142,4 +150,10 @@ function isUserAuthenticated(req, res, next){
       } else {
         res.redirect('/login');
       }
+}
+
+async function listMaker(){
+    for(let i = 0; i < 10; i++){
+        let listingInfo = await fetch(``);
+    }
 }
