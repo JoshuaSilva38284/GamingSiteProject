@@ -23,14 +23,14 @@
     <!--Display 1 top seller, Most player or even other thing thats good.-->
     </div>
     <h2>New of the day.</h2>
-    <div id="newsAboutAGame">
     <% for(let newsData of listOfTheNEWS.appnews.newsitems){ %>
-    <p><%= newsData.title %></p>
-    <p><%= newsData.contents %></p>
-    <p><%= newsData.feedname %></p>
-    <a href="<%= newsData.url %>" target="_blank">
-        Read Article
-    </a>
+    <div id="newsAboutAGame">
+        <p><%= newsData.title %></p>
+        <p><%= newsData.contents %></p>
+        <p><%= newsData.feedname %></p>
+        <a href="<%= newsData.url %>" target="_blank">
+            Read Article
+        </a>
     </div>
 
     <% } %>
