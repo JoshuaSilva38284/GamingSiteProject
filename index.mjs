@@ -31,13 +31,31 @@ app.use(session({
     secret: 'fellow-gamer',
     resave: false,
     saveUninitialized: true,
-
 }));
 
 //routes
 app.get('/', /*isUserAuthenticated,*/ async (req, res) => {
   const [rows] = await pool.query('SELECT gamesteamid FROM bookmarks WHERE userName = ?', [req.session.userName]);
-  res.render('home.ejs', {saved: rows.map(r => String(r.gamesteamid))});
+  const saved = rows.map(r => String(r.gamesteamid));
+  //code for the front page game
+  let newsURL = "https://api.steampowered.com/ISteamNews/GetNewsForApp/v0002/?appid=70&count=5&maxlength=300&format=json";
+
+  try{
+      const news = await fetch(newsURL);
+      if(!news.ok){
+        throw new Error("Couldn't grab the news. Im sorry. so very sorry... :(");
+      }
+      let newsReturnedData = await news.json();
+      console.log(newsReturnedData.appnews.newsitems);
+      res.render('home.ejs', {errorMessage: 'IT WORKED?!', listOfTheNEWS: newsReturnedData, saved});
+    } catch(err){
+        console.log(err);
+        if(err instanceof TypeError){
+            console.log("Error");
+        } else {
+            res.render('home.ejs', {errorMessage: "Doesn't work... Waaaaa! ~O~", listOfTheNEWS: "Its broken.. sorry :(", saved});
+        }
+    }
 });
 
 app.get('/login', (req, res) => {
@@ -65,7 +83,14 @@ app.post('/login', async (req, res) => {
       req.session.authenticated = true;
       req.session.role = 'tableOfUsers';
       req.session.userName = userName;
+      //fetch from POST: https://id.twitch.tv/oauth2/token?client_id=abcdefg12345&client_secret=hijklmn67890&grant_type=client_credentials
+      
+      /*const response = await fetch("https://example.org/post", {
+        method: "POST",
+        // Automatically converted to "username=example&password=password"
+        }); */
 
+      //req.session.apiKey = (Somes from top link response.)
 
       res.redirect('/');
   } else {
@@ -155,12 +180,8 @@ function isUserAuthenticated(req, res, next){
       }
 }
 
-
-
-
-
-
-
-
-
-
+async function listMaker(){
+    for(let i = 0; i < 10; i++){
+        let listingInfo = await fetch(``);
+    }
+}
