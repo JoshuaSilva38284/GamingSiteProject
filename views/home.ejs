@@ -28,6 +28,7 @@
          <div id="Listing">
             <h3>Grand purchase auto 3</h3>
             <img src="https://i.ytimg.com/vi/YYquascLe24/maxresdefault.jpg" width="270">
+            <button type="button" class="btn" id="bookmarkBtn" aria-label="Bookmark" onclick="this.firstElementChild.classList.toggle('bi-bookmark'); this.firstElementChild.classList.toggle('bi-bookmark-fill'); fetch('/bookmark/1', {method: 'POST'})"><i class="bi <%= saved.includes('1') ? 'bi-bookmark-fill' : 'bi-bookmark' %>"></i></button>
          </div>
     </div>
     

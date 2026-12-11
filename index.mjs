@@ -35,8 +35,9 @@ app.use(session({
 }));
 
 //routes
-app.get('/', /*isUserAuthenticated,*/ (req, res) => {
-  res.render('home.ejs');
+app.get('/', /*isUserAuthenticated,*/ async (req, res) => {
+  const [rows] = await pool.query('SELECT gamesteamid FROM bookmarks WHERE userName = ?', [req.session.userName]);
+  res.render('home.ejs', {saved: rows.map(r => String(r.gamesteamid))});
 });
 
 app.get('/login', (req, res) => {
@@ -107,8 +108,18 @@ app.get('/quotesList', isUserAuthenticated, async (req, res) => {
 });
 
 
-app.get('/listingForGame', (req, res) => {
-    res.render('listingForGame.ejs');
+app.get('/listingForGame', async (req, res) => {
+    const [rows] = await pool.query('SELECT gamesteamid FROM bookmarks WHERE userName = ?', [req.session.userName]);
+    res.render('listingForGame.ejs', {saved: rows.map(r => String(r.gamesteamid))});
+});
+
+app.post('/bookmark/:id', isUserAuthenticated, async (req, res) => {
+    const params = [req.session.userName, req.params.id];
+    const [result] = await pool.query('DELETE FROM bookmarks WHERE userName = ? AND gamesteamid = ?', params);
+    if (result.affectedRows === 0) {
+        await pool.query('INSERT INTO bookmarks (userName, gamesteamid) VALUES (?, ?)', params);
+    }
+    res.end();
 });
 
 app.get('/logout', isUserAuthenticated, async (req, res) => {
@@ -143,3 +154,13 @@ function isUserAuthenticated(req, res, next){
         res.redirect('/login');
       }
 }
+
+
+
+
+
+
+
+
+
+
