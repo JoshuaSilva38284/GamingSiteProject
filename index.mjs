@@ -34,13 +34,6 @@ app.use(session({
 }));
 
 //routes
-<<<<<<< HEAD
-app.get('/', /*isUserAuthenticated,*/ (req, res) => {
-     for(let i = 0; i <){
-
-     }
-     res.render('home.ejs');
-=======
 app.get('/', /*isUserAuthenticated,*/ async (req, res) => {
   //code for the front page game
   let newsURL = "https://api.steampowered.com/ISteamNews/GetNewsForApp/v0002/?appid=70&count=5&maxlength=300&format=json";
@@ -61,7 +54,6 @@ app.get('/', /*isUserAuthenticated,*/ async (req, res) => {
             res.render('home.ejs', {errorMessage: "Doesn't work... Waaaaa! ~O~", listOfTheNEWS: "Its broken.. sorry :("});
         }
     }
->>>>>>> 36bc46a661c9b611129bc456d621cb21189f7ae9
 });
 
 app.get('/login', (req, res) => {
