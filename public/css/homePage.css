@@ -14,3 +14,28 @@
 
     background-color: rgb(47, 83, 84);
 }
+
+/*news column*/
+#newsContainer{
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    overflow: auto;
+}
+
+.newsAboutAGame{
+    background-color: rgb(20, 56, 87);
+    min-width: 250px;
+    max-width: 250px;
+    padding: 15px;
+    border: 15px soild #ccc;
+    border-radius: 8px;
+}
+
+.newsDescription{
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    overflow: hidden;
+}
