@@ -17,6 +17,7 @@
 
 /*news column*/
 #newsContainer{
+
     display: flex;
     flex-direction: row;
     gap: 20px;
@@ -39,3 +40,22 @@
     line-clamp: 3;
     overflow: hidden;
 }
+
+.newsLink{
+    text-decoration: none;
+    color: inherit;
+}
+
+.newsLink:visited{
+    color: inherit;
+}
+
+.newsLink:hover{
+    cursor: pointer;
+}
+/*
+.newsAboutAGame:hover {
+    transform: translateY(-5px);
+    transition: 0.2s;
+}
+    */

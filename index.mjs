@@ -40,7 +40,10 @@ app.get('/', /*isUserAuthenticated,*/ async (req, res) => {
   let idOfGame = listOfGames();
   let idGameName = `https://store.steampowered.com/api/appdetails?appids=${idOfGame}`;
 
+  //[NOTE]: gameTitle → 730 → data → name how game title API works.
+
   let newsURL = `https://api.steampowered.com/ISteamNews/GetNewsForApp/v0002/?appid=${idOfGame}&count=5&maxlength=300&format=json`;
+  //`https://api.steampowered.com/ISteamNews/GetNewsForApp/v0002/?appid=${idOfGame}&count=5&maxlength=0&format=json`; max length set to 0?
 
   try{
       const news = await fetch(newsURL);
@@ -51,13 +54,13 @@ app.get('/', /*isUserAuthenticated,*/ async (req, res) => {
       let newsReturnedData = await news.json();
       let gameTitle = await gameName.json();
       //console.log(newsReturnedData.appnews.newsitems);
-      res.render('home.ejs', {errorMessage: 'IT WORKED?!', listOfTheNEWS: newsReturnedData, nameOfGame: gameTitle[idOfGame].data.name});
+      res.render('home.ejs', {errorMessage: 'IT WORKED?!', listOfTheNEWS: newsReturnedData, nameOfGame: gameTitle[idOfGame].data.name, imageHeader: gameTitle[idOfGame].data.header_image, ID: idOfGame});
     } catch(err){
         console.log(err);
         if(err instanceof TypeError){
             console.log("Error");
         } else {
-            res.render('home.ejs', {errorMessage: "Doesn't work... Waaaaa! ~O~", listOfTheNEWS: "Its broken.. sorry :(", gameName: idGameName});
+            res.render('home.ejs', {errorMessage: "Doesn't work... Waaaaa!", listOfTheNEWS: "News machine broke...", gameName: idGameName});
         }
     }
 });
@@ -137,9 +140,7 @@ app.get('/quotesList', isUserAuthenticated, async (req, res) => {
 });
 
 
-app.get('/listingForGame', (req, res) => {
-    res.render('listingForGame.ejs');
-});
+
 
 app.get('/logout', isUserAuthenticated, async (req, res) => {
     //Destory lock box of user.
@@ -162,6 +163,45 @@ app.get("/dbTest", async(req, res) => {
 
 app.listen(3000, ()=>{
     console.log("Express server running")
+});
+
+//Single game page:
+/* I might remove this [v] */
+app.get('/listingForGame', (req, res) => {
+    res.render('listingForGame.ejs');
+});
+
+app.get('/news/:appid/:gid', async (req, res) => {
+    
+    let appid = req.params.appid;
+    let gid = req.params.gid;
+
+    let singleNewsURL = `https://api.steampowered.com/ISteamNews/GetNewsForApp/v0002/?appid=${appid}&count=5&maxlength=0&format=json`;
+    //sicne we make a API call we still need to find it!
+    try{
+        const news = await fetch(singleNewsURL);
+        if(!news){
+            throw new Error("Couldn't grab the article!");
+        }
+         
+        let newsInfo = await news.json();
+        
+        let selectedNews = newsInfo.appnews.newsitems.find(
+            article => article.gid === gid
+            //[^]simple a parameter! Article could be ANYTHING just need to term to grab said info.
+            //This is looking for what the the gid from our last api call.
+        );
+        
+
+        if(!selectedNews){
+            return res.status(404).send("News article not found!");
+        }
+
+        res.render('listingForGame.ejs', {newsData: selectedNews});
+    } catch (error){
+      console.error(error);
+      res.status.send("Something went wrong!");
+    }
 });
 
 //middleware Function
@@ -189,7 +229,9 @@ function listOfGames(){
        1938090,
        10180,
        202970,
-       359550
+       359550,
+       22380,
+       1091500
      ];
      
      let placeNum = Math.floor(Math.random() * choicesOfGameIDs.length);

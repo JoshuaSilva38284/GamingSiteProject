@@ -22,17 +22,23 @@
     <div id="Hightlights">
     <!--Display 1 top seller, Most player or even other thing thats good.-->
     </div>
-    <h2>News about: <%= nameOfGame %></h2>
+    <h2>News about: <%= nameOfGame.name %></h2>
     <div  id="newsContainer">
         <% for(let newsData of listOfTheNEWS.appnews.newsitems){ %>
-            <div class="newsAboutAGame">
-                <h3><%= newsData.title %></h3>
-                <p class="newsDescription"><%= newsData.contents %></p>
-                <p><%= newsData.feedname %></p>
-                <a href="<%= newsData.url %>" target="_blank">
-                    Read Article
-                </a>
-            </div>
+            <a class="newsLink" href="/news/<%= ID %>/<%= newsData.gid %>">
+                <div class="newsAboutAGame">
+                    <h3><%= newsData.title %></h3>
+
+                    <p class="newsDescription"><%= newsData.contents %></p>
+
+                    <p><%= newsData.feedname %></p>
+
+                    <a href="<%= newsData.url %>" target="_blank">
+                        Read Article
+                    </a>
+                    
+                </div>
+            </a>
         <% } %>
     </div>
 
