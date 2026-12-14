@@ -36,22 +36,31 @@ app.use(session({
 //routes
 app.get('/', /*isUserAuthenticated,*/ async (req, res) => {
   //code for the front page game
-  let newsURL = "https://api.steampowered.com/ISteamNews/GetNewsForApp/v0002/?appid=70&count=5&maxlength=300&format=json";
+
+  let idOfGame = listOfGames();
+  let idGameName = `https://store.steampowered.com/api/appdetails?appids=${idOfGame}`;
+
+  //[NOTE]: gameTitle → 730 → data → name how game title API works.
+
+  let newsURL = `https://api.steampowered.com/ISteamNews/GetNewsForApp/v0002/?appid=${idOfGame}&count=5&maxlength=300&format=json`;
+  //`https://api.steampowered.com/ISteamNews/GetNewsForApp/v0002/?appid=${idOfGame}&count=5&maxlength=0&format=json`; max length set to 0?
 
   try{
       const news = await fetch(newsURL);
-      if(!news.ok){
-        throw new Error("Couldn't grab the news. Im sorry. so very sorry... :(");
+      const gameName = await fetch(idGameName);
+      if(!news.ok || !gameName.ok){
+        throw new Error("Couldn't grab the news nor game name!");
       }
       let newsReturnedData = await news.json();
-      console.log(newsReturnedData.appnews.newsitems);
-      res.render('home.ejs', {errorMessage: 'IT WORKED?!', listOfTheNEWS: newsReturnedData});
+      let gameTitle = await gameName.json();
+      //console.log(newsReturnedData.appnews.newsitems);
+      res.render('home.ejs', {errorMessage: 'IT WORKED?!', listOfTheNEWS: newsReturnedData, nameOfGame: gameTitle[idOfGame].data.name, imageHeader: gameTitle[idOfGame].data.header_image, ID: idOfGame});
     } catch(err){
         console.log(err);
         if(err instanceof TypeError){
             console.log("Error");
         } else {
-            res.render('home.ejs', {errorMessage: "Doesn't work... Waaaaa! ~O~", listOfTheNEWS: "Its broken.. sorry :("});
+            res.render('home.ejs', {errorMessage: "Doesn't work... Waaaaa!", listOfTheNEWS: "News machine broke...", gameName: idGameName});
         }
     }
 });
@@ -131,9 +140,7 @@ app.get('/quotesList', isUserAuthenticated, async (req, res) => {
 });
 
 
-app.get('/listingForGame', (req, res) => {
-    res.render('listingForGame.ejs');
-});
+
 
 app.get('/logout', isUserAuthenticated, async (req, res) => {
     //Destory lock box of user.
@@ -158,6 +165,45 @@ app.listen(3000, ()=>{
     console.log("Express server running")
 });
 
+//Single game page:
+/* I might remove this [v] */
+app.get('/listingForGame', (req, res) => {
+    res.render('listingForGame.ejs');
+});
+
+app.get('/news/:appid/:gid', async (req, res) => {
+    
+    let appid = req.params.appid;
+    let gid = req.params.gid;
+
+    let singleNewsURL = `https://api.steampowered.com/ISteamNews/GetNewsForApp/v0002/?appid=${appid}&count=5&maxlength=0&format=json`;
+    //sicne we make a API call we still need to find it!
+    try{
+        const news = await fetch(singleNewsURL);
+        if(!news){
+            throw new Error("Couldn't grab the article!");
+        }
+         
+        let newsInfo = await news.json();
+        
+        let selectedNews = newsInfo.appnews.newsitems.find(
+            article => article.gid === gid
+            //[^]simple a parameter! Article could be ANYTHING just need to term to grab said info.
+            //This is looking for what the the gid from our last api call.
+        );
+        
+
+        if(!selectedNews){
+            return res.status(404).send("News article not found!");
+        }
+
+        res.render('listingForGame.ejs', {newsData: selectedNews});
+    } catch (error){
+      console.error(error);
+      res.status.send("Something went wrong!");
+    }
+});
+
 //middleware Function
 
 function isUserAuthenticated(req, res, next){
@@ -168,8 +214,26 @@ function isUserAuthenticated(req, res, next){
       }
 }
 
-async function listMaker(){
-    for(let i = 0; i < 10; i++){
-        let listingInfo = await fetch(``);
-    }
+/*Game steam ID's for news feed. */
+function listOfGames(){
+     const choicesOfGameIDs = [
+       70,
+       220,
+       730,
+       12120,
+       3240220,
+       12210,
+       764300,
+       440,
+       2767030,
+       1938090,
+       10180,
+       202970,
+       359550,
+       22380,
+       1091500
+     ];
+     
+     let placeNum = Math.floor(Math.random() * choicesOfGameIDs.length);
+     return choicesOfGameIDs[placeNum];
 }

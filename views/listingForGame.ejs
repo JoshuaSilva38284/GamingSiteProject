@@ -4,13 +4,13 @@
     <%- include("partials/head.ejs") %>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>New about</title>
+    <title><%= newsData.title %></title>
 </head>
 <body>
-    <h1>GameTitle<h1>
+    <h1><%= newsData.title %><h1>
     <img src="" alt="Thumbnail of nameOfGame">
     <h3>Description:</h3>
-    <p>The game 3, its about some guy... and he like? uh...</p>
+    <p><%= newsData.contents %></p>
 
     
     <label>User reviews</label>
