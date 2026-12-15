@@ -2,13 +2,14 @@
 <html lang="en">
 <head>
     <%- include("partials/head.ejs") %>
+    <%- include("partials/header.ejs") %>
+    <%- include("partials/nav.ejs") %>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><%= newsData.title %></title>
 </head>
 <body>
-    <%- include("partials/header.ejs") %>
-    <%- include("partials/nav.ejs") %>
+
     <main>
     <h1><%= newsData.title %></h1>
     <button type="button" class="btn" aria-label="Bookmark" onclick="this.firstElementChild.classList.toggle('bi-bookmark'); this.firstElementChild.classList.toggle('bi-bookmark-fill'); fetch('/bookmark/<%= appid %>', {method: 'POST'})"><i class="bi <%= saved.includes(appid) ? 'bi-bookmark-fill' : 'bi-bookmark' %>"></i></button>
