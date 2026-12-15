@@ -17,9 +17,9 @@
     </div>
     <h2>Hottest Games:</h2>
     <div id="newsContainer" style="flex-wrap:wrap;">
-        <% for(let game of games){ %>
+        <% for(let game of listOfTheNEWS.appnews.newsitems){ %>
          <div id="Listing" class="newsAboutAGame">
-            <h3><%= game.title %></h3>
+            <h3><%= nameOfGame %></h3>
             <img src="https://cdn.akamai.steamstatic.com/steam/apps/<%= game.gamesteamId %>/header.jpg" width="220">
             <button type="button" class="btn" id="bookmarkBtn" aria-label="Bookmark" onclick="this.firstElementChild.classList.toggle('bi-bookmark'); this.firstElementChild.classList.toggle('bi-bookmark-fill'); fetch('/bookmark/<%= game.gamesteamId %>', {method: 'POST'})"><i class="bi <%= saved.includes(String(game.gamesteamId)) ? 'bi-bookmark-fill' : 'bi-bookmark' %>"></i></button>
          </div>
