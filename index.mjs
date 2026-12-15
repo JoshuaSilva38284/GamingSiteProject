@@ -109,12 +109,23 @@ app.post('/login', async (req, res) => {
 });
 
 app.get('/newUser', (req, res) => {
-    res.render('newUser.ejs');
+    res.render('newUser.ejs', {error: ''});
 });
 
 app.post('/createUser', async (req, res) => {
     let username = req.body.username;
     let password = req.body.password;
+
+    //validate on the server too, the browser checks can be skipped
+    if(!username || !password || !/^[A-Za-z0-9_]{3,20}$/.test(username) || password.length < 6 || password.length > 50){
+        return res.render('newUser.ejs', {error: 'Username must be 3-20 letters, numbers or underscores and password 6-50 characters.'});
+    }
+
+    //username must not already be taken
+    const [existing] = await pool.query('SELECT username FROM tableOfUsers WHERE username = ?', [username]);
+    if(existing.length > 0){
+        return res.render('newUser.ejs', {error: 'That username is taken.'});
+    }
 
     let createUserSql = `INSERT INTO tableOfUsers (username, password) 
                VALUES (?, ?)`;
