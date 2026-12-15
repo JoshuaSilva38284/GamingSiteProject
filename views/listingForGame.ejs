@@ -8,6 +8,7 @@
 </head>
 <body>
     <h1><%= newsData.title %><h1>
+    <button type="button" class="btn" aria-label="Bookmark" onclick="this.firstElementChild.classList.toggle('bi-bookmark'); this.firstElementChild.classList.toggle('bi-bookmark-fill'); fetch('/bookmark/<%= appid %>', {method: 'POST'})"><i class="bi <%= saved.includes(appid) ? 'bi-bookmark-fill' : 'bi-bookmark' %>"></i></button>
     <img src="" alt="Thumbnail of nameOfGame">
     <h3>Description:</h3>
     <p><%= newsData.contents %></p>
