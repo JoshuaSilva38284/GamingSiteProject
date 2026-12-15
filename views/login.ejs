@@ -17,6 +17,7 @@
         <p>Home</p>
     </nav>
     
+    <main>
     <div id="signUpBox">
         <h2>Log into your account</h2>
         <% if (typeof error !== 'undefined' && error) { %><p style="color:darkred;font-weight:bold"><%= error %></p><% } %>
@@ -38,6 +39,8 @@
         <p>Or make a new account:</p>
         <a href="/newUser"><button>New account</button></a>
     </div>
+
+    </main>
 
     <footer id="footer">
      <div class="credits">

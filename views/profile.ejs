@@ -9,6 +9,7 @@
 <body>
     <%- include("partials/header.ejs") %>
     <%- include("partials/nav.ejs") %>
+    <main>
 
     <h2><%= userName %>'s Profile</h2>
 
@@ -27,6 +28,7 @@
     <% if(bookmarks.length === 0){ %>
         <p>No bookmarks yet.</p>
     <% } %>
+    </main>
 
     <%- include("partials/footer.ejs") %>
 </body>
