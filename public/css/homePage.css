@@ -69,3 +69,6 @@
     transition: 0.2s;
 }
     */
+.FeedName{
+    overflow-wrap: break-word;
+}
