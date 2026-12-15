@@ -7,7 +7,10 @@
     <title><%= newsData.title %></title>
 </head>
 <body>
-    <h1><%= newsData.title %><h1>
+    <%- include("partials/header.ejs") %>
+    <%- include("partials/nav.ejs") %>
+    <main>
+    <h1><%= newsData.title %></h1>
     <button type="button" class="btn" aria-label="Bookmark" onclick="this.firstElementChild.classList.toggle('bi-bookmark'); this.firstElementChild.classList.toggle('bi-bookmark-fill'); fetch('/bookmark/<%= appid %>', {method: 'POST'})"><i class="bi <%= saved.includes(appid) ? 'bi-bookmark-fill' : 'bi-bookmark' %>"></i></button>
     <img src="" alt="Thumbnail of nameOfGame">
     <h3>Description:</h3>
@@ -17,5 +20,8 @@
     <label>User reviews</label>
     <input type="text" placeholder="How does this game make you feel?">
     <input type="submit" value="submit">
+    </main>
+
+    <%- include("partials/footer.ejs") %>
 </body>
 </html>
