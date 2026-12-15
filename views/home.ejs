@@ -8,7 +8,7 @@
 </head>
 <body>
     <header id="headerForGameSite">
-       <a href="/logout" id="logoutBtn" title="Log out">Log out</a>
+       <a href="/logout" id="logoutBtn" title="Log out">log in</a>
        <h1>Game Site</h1>
        <img id="headerImage" src="images\ByGamersForGamers.png" alt="Gaming site. For gamers. By gamers">
        <p id="miniTextForLogIn">GAMING YEAH I LOVE GAMING!</p>
@@ -31,12 +31,25 @@
             <button type="button" class="btn" id="bookmarkBtn" aria-label="Bookmark" onclick="this.firstElementChild.classList.toggle('bi-bookmark'); this.firstElementChild.classList.toggle('bi-bookmark-fill'); fetch('/bookmark/1', {method: 'POST'})"><i class="bi <%= saved.includes('1') ? 'bi-bookmark-fill' : 'bi-bookmark' %>"></i></button>
          </div>
     </div>
-    <h2>New of the day.</h2>
-    <% for(let newsData of listOfTheNEWS.appnews.newsitems){ %>
-    <p><%= newsData.title %></p>
-    <p><%= newsData.contents %></p>
-    <p><%= newsData.feedname %></p>
-    <% } %>
+    <h2>News about: <%= nameOfGame %></h2>
+    <div  id="newsContainer">
+        <% for(let newsData of listOfTheNEWS.appnews.newsitems){ %>
+            <a class="newsLink" href="/news/<%= ID %>/<%= newsData.gid %>">
+                <div class="newsAboutAGame">
+                    <h3><%= newsData.title %></h3>
+
+                    <p class="newsDescription"><%= newsData.contents %></p>
+
+                    <p><%= newsData.feedname %></p>
+
+                    <a href="<%= newsData.url %>" target="_blank">
+                        Read Article
+                    </a>
+                    
+                </div>
+            </a>
+        <% } %>
+    </div>
 
 
    <!--<h1><%= errorMessage %></h1>-->
