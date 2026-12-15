@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include("partials/head.ejs") %>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile</title>
+</head>
+<body>
+    <%- include("partials/header.ejs") %>
+    <%- include("partials/nav.ejs") %>
+
+    <h2><%= userName %>'s Profile</h2>
+
+    <h2>Your Bookmarks: <%= bookmarks.length %></h2>
+    <div id="newsContainer">
+        <% for(let bookmark of bookmarks){ %>
+            <a class="newsLink" href="https://store.steampowered.com/app/<%= bookmark.gamesteamid %>">
+                <div id="Listing" class="newsAboutAGame">
+                    <h3><%= bookmark.title || 'Game ' + bookmark.gamesteamid %></h3>
+                    <img src="https://cdn.akamai.steamstatic.com/steam/apps/<%= bookmark.gamesteamid %>/header.jpg" width="220">
+                    <button type="button" class="btn" aria-label="Remove bookmark" onclick="event.preventDefault(); fetch('/bookmark/<%= bookmark.gamesteamid %>', {method: 'POST'}).then(() => location.reload())"><i class="bi bi-bookmark-fill"></i></button>
+                </div>
+            </a>
+        <% } %>
+    </div>
+    <% if(bookmarks.length === 0){ %>
+        <p>No bookmarks yet.</p>
+    <% } %>
+
+    <%- include("partials/footer.ejs") %>
+</body>
+</html>

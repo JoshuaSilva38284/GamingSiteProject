@@ -7,29 +7,23 @@
     <title>TheSiteByAndForGamers</title>
 </head>
 <body>
-    <header id="headerForGameSite">
-       <a href="/logout" id="logoutBtn" title="Log out">log in</a>
-       <h1>Game Site</h1>
-       <img id="headerImage" src="images\ByGamersForGamers.png" alt="Gaming site. For gamers. By gamers">
-       <p id="miniTextForLogIn">GAMING YEAH I LOVE GAMING!</p>
-    </header>
+    <%- include("partials/header.ejs") %>
+    <%- include("partials/nav.ejs") %>
     
 
-    <h2>gta 1 is out! after 1 million years.</h2>
-    <nav class="navBar">
-        <p>Most played</p> <p>Top Sellers</p> <p>Etc...</p>
-    </nav>
 
     <div id="Hightlights">
     <!--Display 1 top seller, Most player or even other thing thats good.-->
     </div>
     <h2>Hottest Games:</h2>
-    <div id="GameListings">
-         <div id="Listing">
-            <h3>Grand purchase auto 3</h3>
-            <img src="https://i.ytimg.com/vi/YYquascLe24/maxresdefault.jpg" width="270">
-            <button type="button" class="btn" id="bookmarkBtn" aria-label="Bookmark" onclick="this.firstElementChild.classList.toggle('bi-bookmark'); this.firstElementChild.classList.toggle('bi-bookmark-fill'); fetch('/bookmark/1', {method: 'POST'})"><i class="bi <%= saved.includes('1') ? 'bi-bookmark-fill' : 'bi-bookmark' %>"></i></button>
+    <div id="newsContainer" style="flex-wrap:wrap;">
+        <% for(let game of games){ %>
+         <div id="Listing" class="newsAboutAGame">
+            <h3><%= game.title %></h3>
+            <img src="https://cdn.akamai.steamstatic.com/steam/apps/<%= game.gamesteamId %>/header.jpg" width="220">
+            <button type="button" class="btn" id="bookmarkBtn" aria-label="Bookmark" onclick="this.firstElementChild.classList.toggle('bi-bookmark'); this.firstElementChild.classList.toggle('bi-bookmark-fill'); fetch('/bookmark/<%= game.gamesteamId %>', {method: 'POST'})"><i class="bi <%= saved.includes(String(game.gamesteamId)) ? 'bi-bookmark-fill' : 'bi-bookmark' %>"></i></button>
          </div>
+        <% } %>
     </div>
     <h2>News about: <%= nameOfGame %></h2>
     <div  id="newsContainer">
@@ -63,16 +57,6 @@
         
     </div>
 
-    <footer id="footer">
-     <div class="credits">
-        <h3>Site made by: </h3>
-        <p class="credits">Joshua Silva</p>
-        <p class="credits">Felipe</p>
-     </div>
-     
-     <div id="SchoolImage">
-       <img src="images\shoeLogo.png" alt="Image of CSUMB LOGO" width="300">
-     </div>
-    </footer>
+<%- include("partials/footer.ejs") %>
 </body>
 </html>

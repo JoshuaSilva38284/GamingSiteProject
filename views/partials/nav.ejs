@@ -1,0 +1,5 @@
+<nav class="navbar" style="justify-content:flex-start; gap:20px;">
+    <a href="/"><i class="bi bi-house"></i> Home</a>
+    <a href="/profile"><i class="bi bi-person"></i> Profile</a>
+    <input type="text" style="margin-left:auto;" placeholder="Search games..." oninput="for (const card of document.querySelectorAll('[id=Listing]')) card.style.display = card.textContent.toLowerCase().includes(this.value.toLowerCase()) ? '' : 'none'">
+</nav>

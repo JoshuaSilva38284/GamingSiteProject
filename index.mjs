@@ -34,9 +34,10 @@ app.use(session({
 }));
 
 //routes
-app.get('/', /*isUserAuthenticated,*/ async (req, res) => {
+app.get('/', isUserAuthenticated, async (req, res) => {
   const [rows] = await pool.query('SELECT gamesteamid FROM bookmarks WHERE userName = ?', [req.session.userName]);
   const saved = rows.map(r => String(r.gamesteamid));
+  const [games] = await pool.query('SELECT gamesteamId, title FROM gameList');
   //code for the front page game
 
   let idOfGame = listOfGames();
@@ -56,13 +57,13 @@ app.get('/', /*isUserAuthenticated,*/ async (req, res) => {
       let newsReturnedData = await news.json();
       let gameTitle = await gameName.json();
       //console.log(newsReturnedData.appnews.newsitems);
-      res.render('home.ejs', {errorMessage: 'IT WORKED?!', listOfTheNEWS: newsReturnedData, nameOfGame: gameTitle[idOfGame].data.name, imageHeader: gameTitle[idOfGame].data.header_image, ID: idOfGame, saved});
+      res.render('home.ejs', {errorMessage: 'IT WORKED?!', listOfTheNEWS: newsReturnedData, nameOfGame: gameTitle[idOfGame].data.name, imageHeader: gameTitle[idOfGame].data.header_image, ID: idOfGame, saved, games});
     } catch(err){
         console.log(err);
         if(err instanceof TypeError){
             console.log("Error");
         } else {
-            res.render('home.ejs', {errorMessage: "Doesn't work... Waaaaa!", listOfTheNEWS: "News machine broke...", gameName: idGameName, saved});
+            res.render('home.ejs', {errorMessage: "Doesn't work... Waaaaa!", listOfTheNEWS: "News machine broke...", gameName: idGameName, saved, games});
         }
     }
 });
@@ -180,7 +181,7 @@ app.get('/listingForGame', (req, res) => {
     res.render('listingForGame.ejs');
 });
 
-app.get('/news/:appid/:gid', async (req, res) => {
+app.get('/news/:appid/:gid', isUserAuthenticated, async (req, res) => {
     
     let appid = req.params.appid;
     let gid = req.params.gid;
@@ -212,6 +213,14 @@ app.get('/news/:appid/:gid', async (req, res) => {
       console.error(error);
       res.status.send("Something went wrong!");
     }
+});
+
+//Profile page: shows your bookmarks
+app.get('/profile', isUserAuthenticated, async (req, res) => {
+    let query = 'SELECT b.gamesteamid, g.title FROM bookmarks b LEFT JOIN gameList g ON b.gamesteamid = g.gamesteamId WHERE b.userName = ?';
+    const [rows] = await pool.query(query, [req.session.userName]);
+
+    res.render('profile.ejs', {userName: req.session.userName, bookmarks: rows});
 });
 
 //middleware Function
