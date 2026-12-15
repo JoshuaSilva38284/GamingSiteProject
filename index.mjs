@@ -31,8 +31,7 @@ app.use(session({
     secret: 'fellow-gamer',
     resave: false,
     saveUninitialized: true,
-}));
-
+})
 //routes
 app.get('/', /*isUserAuthenticated,*/ async (req, res) => {
   //code for the front page game
