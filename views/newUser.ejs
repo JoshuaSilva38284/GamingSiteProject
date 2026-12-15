@@ -14,12 +14,13 @@
     </header>
     <div id="signUpBox">
         <h2>Create a new Account</h2>
+        <p style="color:red;"><%= error %></p>
         <form action="/createUser" method="post">
             <label for="username-input">Username</label>
-            <input id="username-input" name="username">
+            <input id="username-input" name="username" required minlength="3" maxlength="20" pattern="[A-Za-z0-9_]+" title="3-20 letters, numbers or underscores">
             <br/>
             <label for="password-input">Password</label>
-            <input id="password-input" name="password">
+            <input id="password-input" name="password" required minlength="6" maxlength="50">
         
             <button>Create User</button>
         </form>
