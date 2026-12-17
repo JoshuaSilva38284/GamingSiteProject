@@ -2,8 +2,19 @@ import express from 'express';
 import mysql from 'mysql2/promise';
 import bcrypt from 'bcrypt';
 import session from 'express-session';
+import bbcode from 'bbcodejs';
+
+import { JSDOM } from 'jsdom';
+import createDOMPurify from 'dompurify';
+
+const window = new JSDOM('').window;
+const purify = createDOMPurify(window);
+
+
 
 //npm install express ejs mysql2 bcrypt  used to start this.
+
+const parser = new bbcode.Parser();
 
 
 const app = express();
@@ -201,7 +212,7 @@ app.get('/news/:appid/:gid', isUserAuthenticated, async (req, res) => {
     //sicne we make a API call we still need to find it!
     try{
         const news = await fetch(singleNewsURL);
-        if(!news){
+        if(!news.ok){
             throw new Error("Couldn't grab the article!");
         }
          
@@ -218,8 +229,13 @@ app.get('/news/:appid/:gid', isUserAuthenticated, async (req, res) => {
             return res.status(404).send("News article not found!");
         }
 
+        
+        const convertedhtml = parser.toHTML(selectedNews.contents);
+        //const clean = purify.sanitize(convertedhtml);
+        const clean = purify.sanitize(selectedNews.contents);
+
         const [rows] = await pool.query('SELECT gamesteamid FROM bookmarks WHERE userName = ?', [req.session.userName]);
-        res.render('listingForGame.ejs', {newsData: selectedNews, appid, saved: rows.map(r => String(r.gamesteamid))});
+        res.render('listingForGame.ejs', {newsData: selectedNews, appid, description: clean, saved: rows.map(r => String(r.gamesteamid))});
     } catch (error){
       console.error(error);
       res.status.send("Something went wrong!");
