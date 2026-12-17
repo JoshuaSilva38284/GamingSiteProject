@@ -18,7 +18,7 @@
         <% for(let bookmark of bookmarks){ %>
             <a class="newsLink" href="https://store.steampowered.com/app/<%= bookmark.gamesteamid %>">
                 <div id="Listing" class="newsAboutAGame">
-                    <h3><%= bookmark.title || 'Game ' + bookmark.gamesteamid %></h3>
+                    <h3><%= bookmark.title || 'Game ' + bookmark.gamesteamid ||  %></h3>
                     <img src="https://cdn.akamai.steamstatic.com/steam/apps/<%= bookmark.gamesteamid %>/header.jpg" width="220">
                     <button type="button" class="btn" aria-label="Remove bookmark" onclick="event.preventDefault(); fetch('/bookmark/<%= bookmark.gamesteamid %>', {method: 'POST'}).then(() => location.reload())"><i class="bi bi-bookmark-fill"></i></button>
                 </div>
