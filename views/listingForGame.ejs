@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    
     <%- include("partials/head.ejs") %>
     <%- include("partials/header.ejs") %>
     <%- include("partials/nav.ejs") %>
@@ -12,7 +13,8 @@
 
     <main>
     <h1><%= newsData.title %></h1>
-    <button type="button" class="btn" aria-label="Bookmark" onclick="this.firstElementChild.classList.toggle('bi-bookmark'); this.firstElementChild.classList.toggle('bi-bookmark-fill'); fetch('/bookmark/<%= appid %>', {method: 'POST'})"><i class="bi <%= saved.includes(appid) ? 'bi-bookmark-fill' : 'bi-bookmark' %>"></i></button>
+    <!--I didn't plan for the user to save new articles. it was after. Idk why this was added. :/-->
+    <!--<button type="button" class="btn" aria-label="Bookmark" onclick="this.firstElementChild.classList.toggle('bi-bookmark'); this.firstElementChild.classList.toggle('bi-bookmark-fill'); fetch('/bookmark/<%= appid %>', {method: 'POST'})"><i class="bi <%= saved.includes(appid) ? 'bi-bookmark-fill' : 'bi-bookmark' %>"></i></button>-->
     <h3>Description:</h3>
     <!--<p><%= description %></p>-->
     <%- description %>
@@ -30,16 +32,17 @@
 
     </form>
     
+    <div id="commentSection">
+        <label id="comment_headers">User reviews</label>
+            <% for (let commentData of comments) { %>
 
-    <label>User reviews</label>
-        <% for (let commentData of comments) { %>
+                <div class="comment">
+                    <h4 id="authorUserName"><%= commentData.author %>:</h4>
+                    <p><%= commentData.comment %></p>
+                </div>
 
-            <div class="comment">
-                <h4><%= commentData.author %></h4>
-                <p><%= commentData.comment %></p>
-            </div>
-
-        <% } %>
+            <% } %>
+    </div>
     </main>
     
 
