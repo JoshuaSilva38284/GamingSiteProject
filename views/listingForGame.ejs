@@ -1,25 +1,47 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    
     <%- include("partials/head.ejs") %>
+    <%- include("partials/nav.ejs") %>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><%= newsData.title %></title>
 </head>
 <body>
-    <%- include("partials/header.ejs") %>
-    <%- include("partials/nav.ejs") %>
+
     <main>
     <h1><%= newsData.title %></h1>
-    <button type="button" class="btn" aria-label="Bookmark" onclick="this.firstElementChild.classList.toggle('bi-bookmark'); this.firstElementChild.classList.toggle('bi-bookmark-fill'); fetch('/bookmark/<%= appid %>', {method: 'POST'})"><i class="bi <%= saved.includes(appid) ? 'bi-bookmark-fill' : 'bi-bookmark' %>"></i></button>
+    <!--I didn't plan for the user to save new articles. it was after. Idk why this was added. :/-->
+    <!--<button type="button" class="btn" aria-label="Bookmark" onclick="this.firstElementChild.classList.toggle('bi-bookmark'); this.firstElementChild.classList.toggle('bi-bookmark-fill'); fetch('/bookmark/<%= appid %>', {method: 'POST'})"><i class="bi <%= saved.includes(appid) ? 'bi-bookmark-fill' : 'bi-bookmark' %>"></i></button>-->
     <h3>Description:</h3>
     <!--<p><%= description %></p>-->
     <%- description %>
 
+     
+    <form action="/news/<%= appid %>/<%= newsData.gid %>/comments" method="POST">
+
+        <input
+            type="text"
+            name="comment"
+            placeholder="How does this make you feel?"
+        >
+
+        <button type="submit">Submit</button>
+
+    </form>
     
-    <label>User reviews</label>
-    <input type="text" placeholder="How does this make you feel?">
-    <input type="submit" value="submit">
+    <div id="commentSection">
+        <label id="comment_headers">User reviews</label>
+            <% for (let commentData of comments) { %>
+
+                <div class="comment">
+                    <h4 id="authorUserName"><%= commentData.author %>:</h4>
+                    <p><%= commentData.comment %></p>
+                </div>
+
+            <% } %>
+    </div>
     </main>
     
 

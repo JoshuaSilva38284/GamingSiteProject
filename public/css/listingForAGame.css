@@ -1,0 +1,16 @@
+#comment_headers{
+    font-weight: bold;
+    font-size: 30px;
+    color:rgb(18, 32, 55);
+}
+
+#commentSection{
+    background-color: rgb(56, 97, 147);
+    height: auto;
+    width: auto;
+}
+
+#authorUserName{
+    color:black;
+    font-weight: bold;
+}
