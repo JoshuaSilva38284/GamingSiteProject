@@ -229,16 +229,46 @@ app.get('/news/:appid/:gid', isUserAuthenticated, async (req, res) => {
             return res.status(404).send("News article not found!");
         }
 
-        
-        const convertedhtml = parser.toHTML(selectedNews.contents);
-        //const clean = purify.sanitize(convertedhtml);
-        const clean = purify.sanitize(selectedNews.contents);
+        let commentsQuery = `
+            SELECT commentId, appId, comment, gid, author
+            FROM comments
+            WHERE appId = ? AND gid = ?
+        `;
+
+        const [comments] = await pool.query(commentsQuery, [appid, gid]);
 
         const [rows] = await pool.query('SELECT gamesteamid FROM bookmarks WHERE userName = ?', [req.session.userName]);
-        res.render('listingForGame.ejs', {newsData: selectedNews, appid, description: clean, saved: rows.map(r => String(r.gamesteamid))});
+                const convertedhtml = parser.toHTML(selectedNews.contents);
+        //const clean = purify.sanitize(convertedhtml);
+        const clean = purify.sanitize(selectedNews.contents);
+        
+        res.render('listingForGame.ejs', {comments, description: clean , newsData: selectedNews, appid, saved: rows.map(r => String(r.gamesteamid))});
     } catch (error){
       console.error(error);
-      res.status.send("Something went wrong!");
+      res.status(500).send("Something went wrong!");
+    }
+});
+
+app.post('/news/:appid/:gid/comments',isUserAuthenticated, async (req, res) => {
+ 
+    let appid = req.params.appid;
+    let gid = req.params.gid;
+
+    let comment = req.body.comment;
+    let author = req.session.userName;
+
+    if(!comment || comment.trim() === ''){
+        return res.status(400).send("Comment cannot be empty");
+    }
+
+    try{
+        await pool.query(
+            'INSERT INTO comments (comment, appid, gid, author) VALUES (?, ?, ?, ?)',
+            [comment.trim(), appid, gid, author]
+        )
+    } catch (error){
+        console.error(error);
+        res.status(500).send("Couldn't sumbit comment!");
     }
 });
 
