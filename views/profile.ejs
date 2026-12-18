@@ -29,6 +29,29 @@
         <p>No bookmarks yet.</p>
     <% } %>
     </main>
+        <div id="commentSection">
+        <label id="comment_headers">Your review history:</label>
+            <% for (let commentData of comments) { %>
+
+                <div class="comment">
+                    <h4 id="authorUserName"><%= commentData.author %>:</h4>
+                    <p><%= commentData.comment %></p>
+                </div>
+
+
+        <button
+            type="button"
+            onclick="fetch('/deleteComment/<%= commentData.commentId %>', {method: 'POST'})
+                .then(response => {
+                    if (response.ok) {
+                        location.reload();
+                    }
+                })">
+            Delete
+        </button>
+
+            <% } %>
+    </div>
 
     <%- include("partials/footer.ejs") %>
 </body>

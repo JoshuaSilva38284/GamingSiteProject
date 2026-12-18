@@ -275,10 +275,43 @@ app.post('/news/:appid/:gid/comments',isUserAuthenticated, async (req, res) => {
 
 //Profile page: shows your bookmarks
 app.get('/profile', isUserAuthenticated, async (req, res) => {
+    try{
     let query = 'SELECT b.gamesteamid, g.title FROM bookmarks b LEFT JOIN gameList g ON b.gamesteamid = g.gamesteamId WHERE b.userName = ?';
     const [rows] = await pool.query(query, [req.session.userName]);
+    
+    //Getting all comment for this user only!
+    
+    let commentsQuery = 
+        `SELECT commentId, appId, comment, gid, author
+         FROM comments
+         WHERE author = ?`;
 
-    res.render('profile.ejs', {userName: req.session.userName, bookmarks: rows});
+    const [comments] = await pool.query(commentsQuery, [req.session.userName]);
+
+
+    res.render('profile.ejs', {userName: req.session.userName, comments: comments, bookmarks: rows});
+    } catch(error){
+        console.error(error);
+        res.status(500).send("Couldn't load your profile!");
+    }
+});
+
+app.post('/deleteComment/:commentId', isUserAuthenticated, async (req, res) => {
+    let commentId = req.params.commentId;
+    let userName = req.session.userName;
+
+    try {
+        await pool.query(
+            'DELETE FROM comments WHERE commentId = ? AND author = ?',
+            [commentId, userName]
+        );
+
+        res.sendStatus(200);
+
+    } catch (error) {
+        console.error(error);
+        res.status(500).send("Couldn't delete comment!");
+    }
 });
 
 //middleware Function
