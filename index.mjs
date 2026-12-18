@@ -265,7 +265,8 @@ app.post('/news/:appid/:gid/comments',isUserAuthenticated, async (req, res) => {
         await pool.query(
             'INSERT INTO comments (comment, appid, gid, author) VALUES (?, ?, ?, ?)',
             [comment.trim(), appid, gid, author]
-        )
+        );
+        res.redirect(`/news/${appid}/${gid}`);
     } catch (error){
         console.error(error);
         res.status(500).send("Couldn't sumbit comment!");
